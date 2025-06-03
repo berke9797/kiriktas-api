@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatura Yönetim Sistemi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .route {
+            background-color: #f1f1f1;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .route span {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Fatura Yönetim Sistemi API</h1>
+    
+    <div class="info">
+        <p>Bu API, fatura oluşturma, güncelleme, silme ve listeleme işlemleri için bir RESTful arayüz sağlar.</p>
+        <p>Swagger dokümantasyonuna ulaşmak için: <a href="/docs">/docs</a></p>
+    </div>
+    
+    <h2>Kullanılabilir Endpoint'ler</h2>
+    
+    <div class="route">
+        <span>POST</span> /auth/register - Yeni kullanıcı kaydı
+    </div>
+    <div class="route">
+        <span>POST</span> /auth/login - Kullanıcı girişi
+    </div>
+    <div class="route">
+        <span>POST</span> /auth/refresh - Token yenileme
+    </div>
+    <div class="route">
+        <span>POST</span> /auth/logout - Çıkış
+    </div>
+    <div class="route">
+        <span>GET</span> /invoices - Faturaları listele
+    </div>
+    <div class="route">
+        <span>POST</span> /invoices - Yeni fatura oluştur
+    </div>
+    <div class="route">
+        <span>GET</span> /invoices/{id} - Fatura detaylarını getir
+    </div>
+    <div class="route">
+        <span>PUT</span> /invoices/{id} - Fatura güncelle
+    </div>
+    <div class="route">
+        <span>DELETE</span> /invoices/{id} - Fatura sil
+    </div>
+    <div class="route">
+        <span>PUT</span> /invoices/{id}/status - Fatura durumunu güncelle
+    </div>
+    <div class="route">
+        <span>POST</span> /invoices/{id}/generate-xml - XML oluştur
+    </div>
+    
+    <h2>Örnek Kullanım</h2>
+    <pre><code>
+# Kullanıcı kaydı
+curl -X POST http://localhost:8001/auth/register \
+-H "Content-Type: application/json" \
+-d '{"email": "test@mail.com", "password": "123456"}'
+
+# Giriş yap ve token al
+curl -X POST http://localhost:8001/auth/login \
+-H "Content-Type: application/json" \
+-d '{"username": "test@mail.com", "password": "123456"}'
+
+# Fatura oluştur
+curl -X POST http://localhost:8001/invoices/ \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer TOKEN" \
+-d '{
+  "invoice_number": "INV-2025001",
+  "title": "Danışmanlık Ücreti",
+  "description": "Mayıs ayı hizmet bedeli",
+  "amount": 1250,
+  "currency": "TRY"
+}'
+    </code></pre>
+</body>
+</html>

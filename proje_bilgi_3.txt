@@ -1,0 +1,106 @@
+=== API ROUTE'LARI ÖZET ===
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/items/{item_id}")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/users/me/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:                * `@app.get("/users/", tags=["users"])`
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:                * `@app.get("/items/", tags=["items"])`
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:                @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:        @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:        @app.post("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/oauth2.py:    @app.post("/login")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/oauth2.py:    @app.post("/login")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/exceptions.py:    @app.get("/items/{item_id}")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/background.py:    @app.post("/send-notification/{email}")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/datastructures.py:    @app.post("/files/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/datastructures.py:    @app.post("/uploadfile/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/routing.py:    @router.get("/users/", tags=["users"])
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/routing.py:        @router.get("/items/")
+./kiriktas-faturalama/backend/venv/lib/python3.12/site-packages/fastapi/routing.py:        @router.post("/items/")
+./kiriktas-faturalama/backend/main.py:@app.get("/")
+./venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/items/{item_id}")
+./venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/param_functions.py:    @app.get("/users/me/items/")
+./venv/lib/python3.12/site-packages/fastapi/applications.py:                * `@app.get("/users/", tags=["users"])`
+./venv/lib/python3.12/site-packages/fastapi/applications.py:                * `@app.get("/items/", tags=["items"])`
+./venv/lib/python3.12/site-packages/fastapi/applications.py:                @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/applications.py:        @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/applications.py:        @app.post("/items/")
+./venv/lib/python3.12/site-packages/fastapi/security/oauth2.py:    @app.post("/login")
+./venv/lib/python3.12/site-packages/fastapi/security/oauth2.py:    @app.post("/login")
+./venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./venv/lib/python3.12/site-packages/fastapi/security/http.py:    @app.get("/users/me")
+./venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/security/api_key.py:    @app.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/exceptions.py:    @app.get("/items/{item_id}")
+./venv/lib/python3.12/site-packages/fastapi/background.py:    @app.post("/send-notification/{email}")
+./venv/lib/python3.12/site-packages/fastapi/datastructures.py:    @app.post("/files/")
+./venv/lib/python3.12/site-packages/fastapi/datastructures.py:    @app.post("/uploadfile/")
+./venv/lib/python3.12/site-packages/fastapi/routing.py:    @router.get("/users/", tags=["users"])
+./venv/lib/python3.12/site-packages/fastapi/routing.py:        @router.get("/items/")
+./venv/lib/python3.12/site-packages/fastapi/routing.py:        @router.post("/items/")
+./main.py:@app.get("/", response_class=HTMLResponse)
+./main.py:@app.get("/reset-password", response_class=HTMLResponse)
+./main.py:@app.post("/reset-password")
+./main.py:@app.post("/refresh")
+./main.py:@app.post("/logout")
+./main.py:@app.get("/admin-only")
+./kiriktas-api-backup/main.py:@app.post("/register")
+./kiriktas-api-backup/main.py:@app.post("/login")
+./kiriktas-api-backup/main.py:@app.post("/send-reset")
+./kiriktas-api-backup/main.py:@app.get("/reset-password", response_class=HTMLResponse)
+./kiriktas-api-backup/main.py:@app.post("/reset-password")
+./kiriktas-api-backup/main.py:@app.get("/", response_class=HTMLResponse)
+./setup_auth_module.py:@router.get("/dev/bypass-auth")
+./setup_auth_module.py:@router.get("/users", dependencies=[Depends(require_token_not_blacklisted), Depends(require_admin)])
+./auth/email_routes.py:@router.post("/send-verification")
+./auth/email_routes.py:@router.post("/send-reset")
+./auth/log_routes.py:@router.get("/logs")
+./auth/auth_routes.py:@router.post("/register")
+./auth/auth_routes.py:@router.post("/login")
+./auth/auth_routes.py:@router.post("/refresh")
+./auth/auth_routes.py:@router.post("/logout")
+./auth/reset_routes.py:@router.post("/forgot-password")
+./auth/reset_routes.py:@router.post("/reset-password")
+./auth/verify_routes.py:@router.post("/send-verification")
+./auth/verify_routes.py:@router.get("/verify-email")
+./patch_login_system.py:if "@app.post(\"/login\")" not in main_code:
+./patch_login_system.py:@app.post("/login")
+./routes/admin_routes.py:@router.get("/users", dependencies=[Depends(require_token_not_blacklisted)])
+./routes/auth_routes.py:@router.post("/logout")
+./routes/dev_bypass.py:@router.get("/dev/bypass-auth")
+./routes/dev_admin_setup.py:@router.post("/dev/setup-admin")
+./routes/invoice_routes.py:@router.post("/", response_model=InvoiceOut)
+./routes/invoice_routes.py:@router.get("/", response_model=List[InvoiceOut])
+./routes/invoice_routes.py:@router.get("/{invoice_id}", response_model=InvoiceOut)
+./routes/invoice_routes.py:@router.post("/{invoice_id}/generate-xml", response_model=InvoiceOut)
+./main_backup.py:@app.post("/register")
+./main_backup.py:@app.post("/login")
+./main_backup.py:@app.post("/send-reset")
+./main_backup.py:@app.get("/reset-password", response_class=HTMLResponse)
+./main_backup.py:@app.post("/reset-password")
+./main_backup.py:@app.post("/refresh")
+./main_backup.py:@app.post("/logout")
+./main_backup.py:@app.get("/admin-only")
+./main_backup.py:@app.get("/", response_class=HTMLResponse)
+
+
+=== ROUTES KLASÖRÜ LİSTESİ ===
+total 44
+drwxr-xr-x  3 root root 4096 May 20 18:13 .
+drwxr-xr-x 25 root root 4096 May 20 20:16 ..
+-rw-r--r--  1 root root   17 May 20 18:13 __init__.py
+drwxr-xr-x  2 root root 4096 May 20 18:13 __pycache__
+-rw-r--r--  1 root root  601 May 20 12:43 admin_routes.py
+-rw-r--r--  1 root root  491 May 20 12:43 auth_routes.py
+-rw-r--r--  1 root root  509 May 20 12:43 dev_admin_setup.py
+-rw-r--r--  1 root root  575 May 20 12:43 dev_bypass.py
+-rw-r--r--  1 root root 5615 May 20 18:13 invoice_routes.py
+-rw-r--r--  1 root root 1374 May 20 11:23 invoice_routes.py.save

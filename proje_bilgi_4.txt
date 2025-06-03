@@ -1,0 +1,6 @@
+=== FRONTEND YAPISI ===
+total 16
+drwxr-xr-x  2 root root 4096 May 20 18:13 .
+drwxr-xr-x 25 root root 4096 May 20 20:17 ..
+-rw-r--r--  1 root root 3226 May 20 18:13 index.html
+-rw-r--r--  1 root root 1802 May 20 18:13 reset_form.html

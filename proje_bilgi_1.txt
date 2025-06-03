@@ -1,0 +1,159 @@
+=== PROJE YAPISI ===
+.
+./.pytest_cache
+./.pytest_cache/v
+./__pycache__
+./auth
+./auth/__pycache__
+./backups
+./config
+./db
+./frontend
+./kiriktas-api-backup
+./kiriktas-api-backup/db
+./kiriktas-api-backup/frontend
+./kiriktas-api-backup/nginx
+./kiriktas-api-backup/static
+./kiriktas-api-backup/templates
+./kiriktas-api-backup/utils
+./kiriktas-faturalama
+./kiriktas-faturalama/backend
+./kiriktas-frontend
+./kiriktas-frontend/node_modules
+./kiriktas-frontend/public
+./kiriktas-frontend/src
+./logs
+./models
+./models/__pycache__
+./nginx
+./routes
+./routes/__pycache__
+./schemas
+./schemas/__pycache__
+./security
+./security/__pycache__
+./services
+./services/__pycache__
+./src
+./src/components
+./src/pages
+./static
+./templates
+./tests
+./utils
+./utils/__pycache__
+./venv
+./venv/bin
+./venv/include
+./venv/lib
+
+
+=== BAĞIMLILIKLAR (REQUIREMENTS.TXT) ===
+fastapi>=0.100.0
+uvicorn>=0.22.0
+sqlalchemy>=2.0.0
+pydantic>=2.0.0
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.5
+pytest>=7.3.1
+httpx>=0.24.1
+
+
+=== MAIN.PY ===
+from fastapi import FastAPI, Request, HTTPException, Depends, Form, Body
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+from datetime import datetime, timedelta
+import os
+
+from database import get_db, engine, Base
+from models.user import User
+from models.invoice import Invoice
+from auth import auth_routes
+from routes import invoice_routes
+from security.token_blacklist import blacklist_token
+from security.token_guard import require_token_not_blacklisted
+from security.refresh_token import verify_refresh_token
+from schemas import RegisterRequest, LoginModel, EmailOnly, TokenInput
+from jose import jwt
+
+# FastAPI uygulamasını oluştur
+app = FastAPI(
+    title="Fatura Yönetim Sistemi API",
+    description="Fatura oluşturma, güncelleme ve yönetim API'si",
+    version="1.0.0"
+)
+
+# CORS ayarları
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Tüm kaynaklara izin ver (üretimde değiştirilmeli)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Şablonlar (HTML yanıtları için)
+templates = Jinja2Templates(directory="frontend")
+
+# JWT ayarları
+JWT_SECRET = os.getenv("SECRET_KEY", "super-secret-key-for-development-only")
+security = HTTPBearer()
+
+# Router'ları ekle
+app.include_router(auth_routes.router, prefix="/auth", tags=["auth"])
+app.include_router(invoice_routes.router, prefix="/invoices", tags=["invoices"])
+
+# Veritabanı tablolarını oluştur
+Base.metadata.create_all(bind=engine)
+
+# Ana sayfa
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+# Şifre sıfırlama formu
+@app.get("/reset-password", response_class=HTMLResponse)
+def reset_form(request: Request, token: str = "", email: str = ""):
+    return templates.TemplateResponse("reset_form.html", {"request": request, "token": token, "email": email})
+
+# Şifre sıfırlama işlemi
+@app.post("/reset-password")
+def reset_post(email: str = Form(...), token: str = Form(...), password: str = Form(...)):
+    from utils.email_utils_api import verify_reset_token
+    from utils.auth_utils import update_user_password
+    
+    if not verify_reset_token(email, token):
+        raise HTTPException(400, "Token geçersiz veya süresi dolmuş.")
+    
+    update_user_password(email, password)
+    return {"message": "Şifre başarıyla güncellendi."}
+
+# Token yenileme
+@app.post("/refresh")
+def refresh_token(data: TokenInput = Body(...)):
+    payload = verify_refresh_token(data.token)
+    if not payload:
+        raise HTTPException(status_code=401, detail="Geçersiz refresh token")
+    
+    new_token = jwt.encode({
+        "sub": payload["sub"],
+        "exp": datetime.utcnow() + timedelta(minutes=15)
+    }, JWT_SECRET, algorithm="HS256")
+    
+    return {"access_token": new_token}
+
+# Çıkış
+@app.post("/logout")
+def logout(token: HTTPAuthorizationCredentials = Depends(security)):
+    blacklist_token(token.credentials)
+    return {"message": "Çıkış yapıldı"}
+
+# Yönetici sayfası (JWT ile korumalı)
+@app.get("/admin-only")
+def admin_only(current_user_id: str = Depends(require_token_not_blacklisted)):
+    return {"message": "Yalnızca yetkilendirilmiş kullanıcılar erişebilir.", "user_id": current_user_id}

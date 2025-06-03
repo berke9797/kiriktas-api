@@ -1,0 +1,41 @@
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+
+  <cbc:ID>FTR-001</cbc:ID>
+  <cbc:IssueDate>2024-05-20</cbc:IssueDate>
+
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:Name>Test Şirketi</cbc:Name>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:Name>Berke Kırıktaş</cbc:Name>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+
+  <cac:LegalMonetaryTotal>
+    <cbc:PayableAmount currencyID="TRY">2300.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity>1</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount>2000.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Dizüstü Bilgisayar</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount>2000.00</cbc:PriceAmount>
+    </cac:Price>
+    <cac:TaxTotal>
+      <cbc:TaxAmount>300.00</cbc:TaxAmount>
+      <cac:TaxSubtotal>
+        <cbc:Percent>15.0</cbc:Percent>
+      </cac:TaxSubtotal>
+    </cac:TaxTotal>
+  </cac:InvoiceLine>
+</Invoice>

@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Database
+*.db
+*.sqlite3
+app.db
+
+# Environment variables
+.env
+*.env
+.env.prod
+
+# Logs
+*.log
+logs/
+nohup.out
+log.out
+log.txt
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.save
+
+# Backup files
+*backup*
+*.bak.*
+
+# Process files
+.pid
+
+# Cache
+.pytest_cache/
+
+# Node modules (frontend)
+node_modules/
+npm-debug.log*
+
+# Uploads
+uploads/
+static/uploads/

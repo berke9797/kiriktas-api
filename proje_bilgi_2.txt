@@ -1,0 +1,53 @@
+=== DATABASE.PY ===
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+SQLALCHEMY_DATABASE_URL = "sqlite:///./app.db"
+
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
+)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+Base = declarative_base()
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+def init_db():
+    # Import edilmeli çünkü create_all çağrılmadan önce modellerin tanımlanması gerekir
+    from models.user import User
+    from models.invoice import Invoice
+    Base.metadata.create_all(bind=engine)
+
+
+=== DOCKER-COMPOSE.YML ===
+version: "3.8"
+
+services:
+  web:
+    build: .
+    container_name: kiriktas-api_web
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:latest
+    container_name: kiriktas-api_nginx
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web
